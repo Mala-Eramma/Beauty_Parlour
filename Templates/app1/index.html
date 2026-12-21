@@ -1,0 +1,1021 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLOW ESSENCE | The Art of Beauty</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #fff7fa;
+    color: #44313b;
+}
+
+/* HEADER */
+header {
+    background: #fff;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 15px rgba(130,40,80,.08);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 23px;
+}
+
+nav a {
+    color: #63384e;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover { color: #df6399; }
+
+/* BRAND */
+.brand-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #fff0f5, #ffffff, #fce4ec);
+    border: 1px solid #d6a45f;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(123,30,80,.12);
+}
+
+.brand-icon {
+    color: #bd8240;
+    font-size: 27px;
+}
+
+.brand-content { text-align: center; }
+
+.brand-content h1 {
+    color: #79264f;
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    line-height: 1.4;
+}
+
+.brand-content p {
+    color: #a66b25;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-top: 5px;
+}
+
+/* HERO */
+.hero {
+    min-height: 510px;
+    display: flex;
+    align-items: center;
+    padding: 55px 7%;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(48,15,32,.82), rgba(48,15,32,.30)),
+        url("https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1600&q=85")
+        center/cover no-repeat;
+    color: white;
+}
+
+.hero-content {
+    max-width: 570px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 58px);
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.consultation-visual {
+    position: absolute;
+    right: 7%;
+    bottom: 35px;
+    width: min(340px, 32%);
+    height: 300px;
+    border: 5px solid rgba(255,255,255,.8);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0,0,0,.25);
+    z-index: 1;
+}
+
+.consultation-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.consultation-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    text-align: center;
+    background: rgba(92,35,62,.88);
+    color: white;
+    font-size: 13px;
+}
+
+.btn {
+    display: inline-block;
+    background: #d9548b;
+    color: white;
+    border: none;
+    padding: 13px 27px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #a93268;
+    transform: translateY(-2px);
+}
+
+.btn:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* SECTIONS */
+section { padding: 65px 7%; }
+
+.section-title {
+    text-align: center;
+    color: #a9366a;
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    text-align: center;
+    color: #806b76;
+    margin-bottom: 38px;
+}
+
+/* SERVICES */
+.services {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.service-card {
+    height: 265px;
+    perspective: 1000px;
+    cursor: pointer;
+    outline: none;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform .7s ease;
+    transform-style: preserve-3d;
+}
+
+.service-card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    inset: 0;
+    padding: 25px 20px;
+    border-radius: 18px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.card-front {
+    background: white;
+    border: 1px solid #f4d5e2;
+    box-shadow: 0 7px 22px rgba(130,40,80,.09);
+}
+
+.card-front .service-icon {
+    font-size: 43px;
+    margin-bottom: 15px;
+}
+
+.card-front h3 {
+    color: #ad3f70;
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.card-front p {
+    color: #806b76;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.flip-hint {
+    color: #d65b91;
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+.card-back {
+    background: linear-gradient(145deg, #d95790, #a93b70);
+    color: white;
+    transform: rotateY(180deg);
+    box-shadow: 0 8px 22px rgba(130,40,80,.15);
+}
+
+.card-back h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.card-back p {
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+.card-back strong { color: #ffe5f0; }
+
+/* ABOUT */
+.about-section { background: #fff0f5; }
+
+.about {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    line-height: 2;
+    color: #76616d;
+    font-size: 15px;
+}
+
+/* BOOKING */
+.booking-section { background: #fce5ef; }
+
+.booking-container {
+    max-width: 780px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(130,40,80,.10);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full { grid-column: 1 / -1; }
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #713b57;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e7c6d4;
+    border-radius: 9px;
+    outline: none;
+    background: #fffafd;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    border-color: #d9548b;
+    box-shadow: 0 0 5px rgba(217,84,139,.2);
+}
+
+/* CUSTOM TIME PICKER */
+.time-picker {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+.time-picker select {
+    cursor: pointer;
+    color: #44313b;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 24px;
+}
+
+/* BOOKING MESSAGE */
+.booking-message {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.booking-message.success {
+    display: block;
+    color: #176b3a;
+    background: #e5f8ec;
+    border: 1px solid #a9dfba;
+}
+
+.booking-message.error {
+    display: block;
+    color: #a52840;
+    background: #fff0f1;
+    border: 1px solid #efb5bd;
+}
+
+/* FOOTER */
+footer {
+    background: #713b57;
+    color: white;
+    padding: 28px 15px;
+    text-align: center;
+}
+
+footer h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 13px;
+    margin: 6px;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+    header { padding: 18px 5%; }
+    section { padding: 55px 5%; }
+
+    .services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .consultation-visual {
+        right: 5%;
+        width: 30%;
+        height: 250px;
+    }
+
+    .hero-content { max-width: 55%; }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 600px;
+        padding: 45px 7%;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero-content { max-width: 100%; }
+
+    .consultation-visual {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: min(320px, 90%);
+        height: 210px;
+        margin: 25px auto 0;
+    }
+
+    .section-title { font-size: 29px; }
+    .booking-container { padding: 25px; }
+}
+
+@media (max-width: 480px) {
+    header { padding: 15px 4%; }
+    nav { gap: 12px; }
+    nav a { font-size: 12px; }
+    section { padding: 45px 5%; }
+    .hero { min-height: 580px; }
+    .hero h2 { font-size: 35px; }
+    .hero p { font-size: 14px; }
+
+    .services {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .service-card { height: 250px; }
+
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: auto; }
+    .booking-container { padding: 20px 15px; }
+    .section-title { font-size: 26px; }
+
+    .brand-container {
+        padding: 10px;
+        gap: 7px;
+    }
+
+    .brand-content h1 {
+        font-size: 21px;
+        letter-spacing: 2px;
+    }
+
+    .brand-content p {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .brand-icon { font-size: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card-inner { transition: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand-container">
+        <div class="brand-icon">✧</div>
+        <div class="brand-content">
+            <h1>GLOW ESSENCE</h1>
+            <p>THE ART OF BEAUTY</p>
+        </div>
+        <div class="brand-icon">✧</div>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#booking">Book Now</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h2>Discover Your Beautiful Side</h2>
+        <p>
+            Looking for the perfect beauty treatment?
+            Talk to our beauty professionals, explore our services
+            and enjoy personalized care in a comfortable environment.
+        </p>
+        <a href="#booking" class="btn">Book An Appointment</a>
+    </div>
+
+    <div class="consultation-visual">
+        <img
+            src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=85"
+            alt="Beauty consultation and makeup care"
+        >
+        <div class="consultation-caption">
+            Let's talk about your beauty needs 💗
+        </div>
+    </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+    <h2 class="section-title">Our Beauty Services</h2>
+    <p class="section-description">
+        Click on any service card to explore more information.
+    </p>
+
+    <div class="services">
+
+        <div class="service-card" tabindex="0" role="button" aria-label="Haircut and Styling service details">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="service-icon">💇‍♀️</div>
+                    <h3>Haircut & Styling</h3>
+                    <p>Trendy haircuts and beautiful hairstyles.</p>
+                    <span class="flip-hint">Click to know more ↻</span>
+                </div>
+                <div class="card-back">
+                    <h3>Haircut & Styling</h3>
+                    <p><strong>What we offer:</strong> Haircuts, trimming, blow drying and styling.</p>
+                    <p><strong>Benefits:</strong> A fresh look and a hairstyle that suits your face.</p>
+                    <p><strong>Suitable for:</strong> Anyone looking for a new hairstyle.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-card" tabindex="0" role="button" aria-label="Facial service details">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="service-icon">✨</div>
+                    <h3>Facial</h3>
+                    <p>Refresh your skin with facial treatments.</p>
+                    <span class="flip-hint">Click to know more ↻</span>
+                </div>
+                <div class="card-back">
+                    <h3>Facial</h3>
+                    <p><strong>What we offer:</strong> Cleansing, exfoliation, massage and face masks.</p>
+                    <p><strong>Benefits:</strong> Helps cleanse and refresh the skin.</p>
+                    <p><strong>Suitable for:</strong> Customers choosing a skincare treatment.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-card" tabindex="0" role="button" aria-label="Hair Spa service details">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="service-icon">💆‍♀️</div>
+                    <h3>Hair Spa</h3>
+                    <p>Relaxing hair care and nourishment.</p>
+                    <span class="flip-hint">Click to know more ↻</span>
+                </div>
+                <div class="card-back">
+                    <h3>Hair Spa</h3>
+                    <p><strong>What we offer:</strong> Hair wash, conditioning and scalp massage.</p>
+                    <p><strong>Benefits:</strong> Helps condition dry hair and improve manageability.</p>
+                    <p><strong>Suitable for:</strong> Dry or dull hair needing extra care.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-card" tabindex="0" role="button" aria-label="Manicure service details">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="service-icon">💅</div>
+                    <h3>Manicure</h3>
+                    <p>Beautiful nails with professional care.</p>
+                    <span class="flip-hint">Click to know more ↻</span>
+                </div>
+                <div class="card-back">
+                    <h3>Manicure</h3>
+                    <p><strong>What we offer:</strong> Nail shaping, cuticle care and hand massage.</p>
+                    <p><strong>Benefits:</strong> Clean and well-groomed hands and nails.</p>
+                    <p><strong>Suitable for:</strong> Anyone wanting hand and nail care.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-card" tabindex="0" role="button" aria-label="Pedicure service details">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="service-icon">🦶</div>
+                    <h3>Pedicure</h3>
+                    <p>Complete foot care and relaxation.</p>
+                    <span class="flip-hint">Click to know more ↻</span>
+                </div>
+                <div class="card-back">
+                    <h3>Pedicure</h3>
+                    <p><strong>What we offer:</strong> Foot soaking, nail care and exfoliation.</p>
+                    <p><strong>Benefits:</strong> Clean, groomed and refreshed feet.</p>
+                    <p><strong>Suitable for:</strong> Anyone wanting foot care.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-card" tabindex="0" role="button" aria-label="Bridal Makeup service details">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="service-icon">💄</div>
+                    <h3>Bridal Makeup</h3>
+                    <p>Elegant makeup for your special day.</p>
+                    <span class="flip-hint">Click to know more ↻</span>
+                </div>
+                <div class="card-back">
+                    <h3>Bridal Makeup</h3>
+                    <p><strong>What we offer:</strong> Bridal makeup, hairstyle and finishing touches.</p>
+                    <p><strong>Benefits:</strong> A coordinated look for your wedding day.</p>
+                    <p><strong>Suitable for:</strong> Brides preparing for their wedding.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-card" tabindex="0" role="button" aria-label="Threading service details">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="service-icon">🌷</div>
+                    <h3>Threading</h3>
+                    <p>Perfect eyebrow shaping and facial threading.</p>
+                    <span class="flip-hint">Click to know more ↻</span>
+                </div>
+                <div class="card-back">
+                    <h3>Threading</h3>
+                    <p><strong>What we offer:</strong> Eyebrow and facial hair threading.</p>
+                    <p><strong>Benefits:</strong> Precise shaping and a neat appearance.</p>
+                    <p><strong>Suitable for:</strong> Customers wanting facial hair shaping.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-card" tabindex="0" role="button" aria-label="Waxing service details">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="service-icon">🌸</div>
+                    <h3>Waxing</h3>
+                    <p>Smooth skin with professional waxing.</p>
+                    <span class="flip-hint">Click to know more ↻</span>
+                </div>
+                <div class="card-back">
+                    <h3>Waxing</h3>
+                    <p><strong>What we offer:</strong> Waxing for selected body areas.</p>
+                    <p><strong>Benefits:</strong> Removes unwanted hair from the root.</p>
+                    <p><strong>Suitable for:</strong> Customers looking for hair removal.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-card" tabindex="0" role="button" aria-label="Hair Coloring service details">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="service-icon">🎨</div>
+                    <h3>Hair Coloring</h3>
+                    <p>Beautiful hair colors and highlights.</p>
+                    <span class="flip-hint">Click to know more ↻</span>
+                </div>
+                <div class="card-back">
+                    <h3>Hair Coloring</h3>
+                    <p><strong>What we offer:</strong> Global coloring, highlights and root touch-ups.</p>
+                    <p><strong>Benefits:</strong> Gives your hairstyle a different look.</p>
+                    <p><strong>Suitable for:</strong> Customers wanting a new hair color.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-card" tabindex="0" role="button" aria-label="Mehendi service details">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="service-icon">🌺</div>
+                    <h3>Mehendi</h3>
+                    <p>Traditional and stylish mehendi designs.</p>
+                    <span class="flip-hint">Click to know more ↻</span>
+                </div>
+                <div class="card-back">
+                    <h3>Mehendi</h3>
+                    <p><strong>What we offer:</strong> Traditional and modern henna designs.</p>
+                    <p><strong>Benefits:</strong> Decorative designs for special occasions.</p>
+                    <p><strong>Suitable for:</strong> Weddings, festivals and celebrations.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+    <h2 class="section-title">About Our Parlour</h2>
+    <p class="about">
+        Welcome to GLOW ESSENCE! We provide professional
+        beauty services in a comfortable and friendly environment.
+        Our goal is to help every customer feel confident and beautiful
+        through quality treatments and personalized care.
+        Our team is happy to understand your needs and suggest
+        suitable beauty services.
+    </p>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section" id="booking">
+    <h2 class="section-title">Book Your Appointment</h2>
+    <p class="section-description">
+        Fill in your details to request an appointment.
+    </p>
+
+    <div class="booking-container">
+        <form id="bookingForm"
+              method="POST"
+              action="{% url 'Book_Appointment' %}">
+
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="name">Customer Name</label>
+                    <input type="text" id="name" name="Cus_Name"
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" name="Mobile"
+                           placeholder="Enter mobile number"
+                           pattern="[0-9+ ]{10,15}" required>
+                </div>
+
+                <div class="form-group full">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="Email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group full">
+                    <label for="service">Select Beauty Service</label>
+                    <select id="service" name="Beauty_Service" required>
+                        <option value="">-- Select a Service --</option>
+                        <option>Haircut</option>
+                        <option>Hair Styling</option>
+                        <option>Hair Spa</option>
+                        <option>Hair Coloring</option>
+                        <option>Hair Straightening</option>
+                        <option>Facial</option>
+                        <option>Cleanup</option>
+                        <option>Bleaching</option>
+                        <option>Threading</option>
+                        <option>Waxing</option>
+                        <option>Manicure</option>
+                        <option>Pedicure</option>
+                        <option>Bridal Makeup</option>
+                        <option>Party Makeup</option>
+                        <option>Saree Draping</option>
+                        <option>Mehendi</option>
+                        <option>Eyebrow Shaping</option>
+                        <option>Dandruff Treatment</option>
+                        <option>Skin Treatment</option>
+                        <option>Nail Art</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Booking Date</label>
+                    <input type="date" id="date"
+                           name="Booking_Date" required>
+                </div>
+
+                <!-- CUSTOM TIME PICKER -->
+                <div class="form-group">
+                    <label for="timeHour">Booking Time</label>
+
+                    <div class="time-picker">
+
+                        <select id="timeHour" required>
+                            <option value="">Hour</option>
+                        </select>
+
+                        <select id="timeMinute" required>
+                            <option value="">Minute</option>
+                        </select>
+
+                        <select id="timePeriod" required>
+                            <option value="AM">AM</option>
+                            <option value="PM">PM</option>
+                        </select>
+
+                    </div>
+
+                    <input type="hidden"
+                           id="time"
+                           name="Booking_Time">
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn submit-btn" id="submitBtn">
+                Book Appointment
+            </button>
+        </form>
+
+        <div id="bookingMessage"
+             class="booking-message"
+             role="status"
+             aria-live="polite">
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3>🌸 GLOW ESSENCE</h3>
+    <p>Your Beauty, Our Passion.</p>
+    <p>© 2026 GLOW ESSENCE. All Rights Reserved.</p>
+</footer>
+
+<script>
+const bookingForm = document.getElementById("bookingForm");
+const dateInput = document.getElementById("date");
+const bookingMessage = document.getElementById("bookingMessage");
+const submitBtn = document.getElementById("submitBtn");
+
+/* POPULATE HOURS: 01 TO 12, WITHOUT DUPLICATES */
+const hourSelect = document.getElementById("timeHour");
+
+for (let hour = 1; hour <= 12; hour++) {
+    const option = document.createElement("option");
+    option.value = String(hour).padStart(2, "0");
+    option.textContent = String(hour).padStart(2, "0");
+    hourSelect.appendChild(option);
+}
+
+/* POPULATE MINUTES: 00 TO 59, WITHOUT DUPLICATES */
+const minuteSelect = document.getElementById("timeMinute");
+
+for (let minute = 0; minute <= 59; minute++) {
+    const option = document.createElement("option");
+    option.value = String(minute).padStart(2, "0");
+    option.textContent = String(minute).padStart(2, "0");
+    minuteSelect.appendChild(option);
+}
+
+/* CONVERT SELECTED TIME TO 24-HOUR FORMAT */
+function updateBookingTime() {
+    const hour = hourSelect.value;
+    const minute = minuteSelect.value;
+    const period = document.getElementById("timePeriod").value;
+
+    const hiddenTime = document.getElementById("time");
+
+    if (!hour || !minute || !period) {
+        hiddenTime.value = "";
+        return;
+    }
+
+    let convertedHour = Number(hour);
+
+    if (period === "AM" && convertedHour === 12) {
+        convertedHour = 0;
+    } else if (period === "PM" && convertedHour !== 12) {
+        convertedHour += 12;
+    }
+
+    hiddenTime.value =
+        String(convertedHour).padStart(2, "0") + ":" + minute;
+}
+
+hourSelect.addEventListener("change", updateBookingTime);
+minuteSelect.addEventListener("change", updateBookingTime);
+document.getElementById("timePeriod").addEventListener("change", updateBookingTime);
+
+/* PREVENT PAST BOOKING DATES */
+const today = new Date();
+
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+/* SERVICE CARD CLICK AND RESET */
+document.querySelectorAll(".service-card").forEach(card => {
+    card.addEventListener("click", () => {
+        card.classList.toggle("flipped");
+    });
+
+    card.addEventListener("mouseleave", () => {
+        card.classList.remove("flipped");
+    });
+
+    card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            card.classList.toggle("flipped");
+        }
+    });
+});
+
+/* DISPLAY BOOKING MESSAGE */
+function showBookingMessage(message, type) {
+    bookingMessage.textContent = message;
+    bookingMessage.className = "booking-message " + type;
+}
+
+/* AJAX BOOKING FORM SUBMISSION */
+bookingForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const mobile = document.getElementById("mobile").value.trim();
+    const mobilePattern = /^\+?[0-9 ]{10,15}$/;
+
+    if (!mobilePattern.test(mobile)) {
+        showBookingMessage(
+            "Please enter a valid mobile number.",
+            "error"
+        );
+        return;
+    }
+
+    if (!bookingForm.checkValidity()) {
+        bookingForm.reportValidity();
+        return;
+    }
+
+    updateBookingTime();
+
+    if (!document.getElementById("time").value) {
+        showBookingMessage(
+            "Please select a booking time.",
+            "error"
+        );
+        return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Booking...";
+
+    bookingMessage.className = "booking-message";
+    bookingMessage.textContent = "";
+
+    try {
+        const response = await fetch(bookingForm.action, {
+            method: "POST",
+            body: new FormData(bookingForm),
+            headers: {
+                "X-Requested-With": "XMLHttpRequest",
+                "Accept": "application/json"
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message || "Unable to book appointment. Please try again."
+            );
+        }
+
+        bookingForm.reset();
+
+        showBookingMessage(
+            "✓ " + (data.message || "Appointment booked successfully!"),
+            "success"
+        );
+
+    } catch (error) {
+        showBookingMessage(
+            error.message || "Something went wrong. Please try again.",
+            "error"
+        );
+
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Book Appointment";
+    }
+});
+</script>
+
+</body>
+</html>

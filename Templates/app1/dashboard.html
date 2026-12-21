@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Essence Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff5f8;
+            color: #49323d;
+        }
+
+        header {
+            background: linear-gradient(135deg, #8e4165, #d47c9e);
+            color: white;
+            padding: 25px 6%;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        header p {
+            margin-top: 8px;
+        }
+
+        .home-btn {
+            text-decoration: none;
+            background: white;
+            color: #8e4165;
+            padding: 10px 22px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .home-btn:hover {
+            background: #fae7ef;
+        }
+
+        .container {
+            padding: 30px 6%;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #00000012;
+        }
+
+        .card h3 {
+            color: #a34f75;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            font-size: 32px;
+        }
+
+        .appointments {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            overflow-x: auto;
+            box-shadow: 0 4px 15px #00000012;
+        }
+
+        .appointments h2 {
+            margin-bottom: 20px;
+            color: #8e4165;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #f0dce5;
+        }
+
+        th {
+            background: #fae7ef;
+            color: #813c5e;
+        }
+
+        @media(max-width: 600px) {
+            header h1 {
+                font-size: 22px;
+            }
+
+            .container {
+                padding: 20px 4%;
+            }
+
+            .appointments {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <div>
+                <h1>Glow Essence Beauty Lounge</h1>
+                <p>Owner Dashboard | Appointment Management</p>
+            </div>
+
+            <a href="{% url 'home' %}" class="home-btn">Home</a>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="stats">
+
+            <div class="card">
+                <h3>Total Appointments</h3>
+                <h2>{{ total_appointments|default:0 }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Today's Bookings</h3>
+                <h2>{{ today_appointments|default:0 }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Beauty Services</h3>
+                <h2>{{ total_services|default:0 }}</h2>
+            </div>
+
+        </div>
+
+        <div class="appointments">
+
+            <h2>Appointment Details</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer Name</th>
+                        <th>Mobile</th>
+                        <th>Email</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for appointment in appointments %}
+                    <tr>
+                        <td>{{ appointment.0 }}</td>
+                        <td>{{ appointment.1 }}</td>
+                        <td>{{ appointment.2 }}</td>
+                        <td>{{ appointment.3 }}</td>
+                        <td>{{ appointment.4 }}</td>
+                        <td>{{ appointment.5}}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No appointments available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
